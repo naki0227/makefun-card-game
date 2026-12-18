@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card duel of four suits</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span> EMBERFALL DUELS</div>
+    <div id="round-banner">Round 1</div>
+    <div class="top-actions">
+      <button id="btn-rules" type="button">Rules</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="foe-zone" class="duelist foe">
+      <div class="portrait foe-portrait" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 92 Q50 52 86 92 Z"/><path class="horn" d="M32 24 Q18 6 8 10 Q22 16 27 32Z"/><path class="horn" d="M68 24 Q82 6 92 10 Q78 16 73 32Z"/></svg></div>
+      <div class="duelist-info">
+        <div class="name-row"><h2 id="foe-name">Vesskar, Ashen Regent</h2><span id="foe-intent" class="intent">Intent: Attack</span></div>
+        <div class="hpbar"><div id="foe-hp-fill" class="hp-fill foe-fill"></div><span id="foe-hp-text" class="hp-text">30 / 30</span></div>
+        <div class="status-row" id="foe-status"></div>
+      </div>
+      <div class="pile foe-pile"><div class="pile-card back"></div><span id="foe-deck-count">Deck 19</span></div>
+      <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+    </section>
+
+    <section id="arena">
+      <div id="played-zone" aria-live="polite"></div>
+      <div id="turn-banner">Your turn</div>
+      <div id="resonance" title="Play two cards of one suit in a turn to trigger its Resonance">
+        <span class="res-label">Resonance</span>
+        <span class="res-pip ember" data-suit="ember"></span>
+        <span class="res-pip tide" data-suit="tide"></span>
+        <span class="res-pip thorn" data-suit="thorn"></span>
+        <span class="res-pip gilt" data-suit="gilt"></span>
+        <span id="res-text">two of a suit ignites a bonus</span>
+      </div>
+      <ol id="log" aria-label="Duel log"></ol>
+    </section>
+
+    <section id="player-zone" class="duelist player">
+      <div class="portrait player-portrait" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20"/><path d="M14 92 Q50 52 86 92 Z"/><path class="crest" d="M50 4 L58 22 L50 16 L42 22Z"/></svg></div>
+      <div class="duelist-info">
+        <div class="name-row"><h2>You, the Ember Knight</h2><span id="score" class="intent">Score 0</span></div>
+        <div class="hpbar"><div id="player-hp-fill" class="hp-fill player-fill"></div><span id="player-hp-text" class="hp-text">30 / 30</span></div>
+        <div class="status-row" id="player-status"></div>
+      </div>
+      <div id="energy" aria-label="Energy"></div>
+      <button id="btn-end" type="button">End turn <kbd>Space</kbd></button>
+      <div class="pile player-pile"><div class="pile-card back"></div><span id="player-deck-count">Deck 19</span></div>
+    </section>
+
+    <section id="player-hand" class="hand player-hand" aria-label="Your hand"></section>
+    <p id="hint">Click a card (or press 1–7) to play it. Match two cards of one suit in a turn for Resonance.</p>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <div id="overlay-suits" aria-hidden="true"></div>
+      <h1 id="overlay-title">Emberfall Duels</h1>
+      <p id="overlay-sub">Four suits. One table. Outplay the Ashen Regent.</p>
+      <div id="overlay-body"></div>
+      <div id="difficulty" role="group" aria-label="Difficulty">
+        <button type="button" data-diff="novice">Novice<small>Regent 26 HP</small></button>
+        <button type="button" data-diff="adept" class="chosen">Adept<small>Regent 30 HP</small></button>
+        <button type="button" data-diff="archon">Archon<small>Regent 34 HP, ruthless</small></button>
+      </div>
+      <button id="btn-start" type="button">Begin the duel</button>
+      <p class="overlay-keys">Mouse or keys 1–7 play cards · Space ends turn · R restarts · M mutes</p>
+    </div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
